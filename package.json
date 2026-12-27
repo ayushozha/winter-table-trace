@@ -1,0 +1,17 @@
+{
+  "name": "winter-table-trace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Compare two CSV headers, catch row-width errors and export a reviewable migration manifest without sending data off the device.",
+  "homepage": "https://winterlabs.srv1165436.hstgr.cloud/table-trace/",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test projects/table-trace/engine.test.mjs",
+    "start": "python -m http.server 8090 --bind 127.0.0.1 --directory dist",
+    "e2e": "python test/flows.py table-trace"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

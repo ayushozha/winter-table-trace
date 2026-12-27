@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Table Trace · Compare CSV schemas</title>
+<link rel="stylesheet" href="trace.css">
+<script type="module" src="workspace.mjs"></script>
+</head><body>
+<svg style="position:absolute" width="0" height="0" aria-hidden="true">
+  <symbol id="paths" viewBox="0 0 24 24"><path d="M2 6h3c6 0 8 12 14 12h3M2 18h3c6 0 8-12 14-12h3"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 15V3L7 8m5-5 5 5M3 15v6h18v-6"/></symbol>
+  <symbol id="exchange" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></symbol>
+  <symbol id="caret" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="rename" viewBox="0 0 24 24"><path d="M4 15 16 3l5 5L9 20l-6 1 1-6zm9-9 5 5"/></symbol>
+  <symbol id="moved" viewBox="0 0 24 24"><path d="M7 20V4L3 8m4-4 4 4m6-4v16l4-4m-4 4-4-4"/></symbol>
+  <symbol id="same" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></symbol>
+  <symbol id="added" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="resolve" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4v-.5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<header><nav>
+  <b class="brand"><svg><use href="#paths"/></svg>Table Trace</b>
+  <span>Workspace</span>
+  <button id="guide" aria-label="Guide"><svg><use href="#book"/></svg><span>Guide</span></button>
+  <button id="export" class="primary" disabled><svg><use href="#down"/></svg>Export JSON</button>
+</nav></header>
+<main>
+  <div class="bar">
+    <h1>Compare schemas</h1>
+    <label class="chooser">Load example <svg><use href="#caret"/></svg>
+      <select id="examples" aria-label="Load example">
+        <option value="" disabled selected>Load example</option>
+        <option value="orders">Monthly orders</option>
+        <option value="duplicate">Duplicate fields</option>
+        <option value="invalid">Broken record</option>
+        <option value="blank">Empty editors</option>
+      </select>
+    </label>
+    <button id="swap"><svg><use href="#exchange"/></svg>Swap files</button>
+  </div>
+  <section class="editors" aria-label="CSV snapshots">
+    <article id="source">
+      <div class="file"><b>A</b><h2>Source CSV</h2>
+        <button aria-label="Load source CSV" title="Load source CSV"><svg><use href="#up"/></svg></button>
+        <input aria-label="Source file" type="file" accept=".csv,text/csv,text/plain" hidden>
+      </div>
+      <div class="editor"><pre aria-hidden="true"></pre>
+        <textarea wrap="off" aria-label="Source CSV" placeholder="Paste source CSV or choose a file" spellcheck="false" autocapitalize="off"></textarea>
+      </div>
+    </article>
+    <i class="direction" aria-hidden="true"><svg><use href="#exchange"/></svg></i>
+    <article id="target">
+      <div class="file"><b>B</b><h2>Target CSV</h2>
+        <button aria-label="Load target CSV" title="Load target CSV"><svg><use href="#up"/></svg></button>
+        <input aria-label="Target file" type="file" accept=".csv,text/csv,text/plain" hidden>
+      </div>
+      <div class="editor"><pre aria-hidden="true"></pre>
+        <textarea wrap="off" aria-label="Target CSV" placeholder="Paste target CSV or choose a file" spellcheck="false" autocapitalize="off"></textarea>
+      </div>
+    </article>
+  </section>
+  <p id="file-error" role="alert" hidden></p>
+  <section class="sheet" aria-labelledby="title">
+    <div class="result">
+      <h2 id="title">Column map</h2><p id="counts" aria-live="polite"></p>
+      <div class="toggle" role="group" aria-label="Report view">
+        <button data-panel="map" aria-pressed="true">Map</button>
+        <button data-panel="json" aria-pressed="false">JSON</button>
+      </div>
+    </div>
+    <div id="map">
+      <div id="alerts"></div>
+      <div class="titles"><span>Source</span><span>Target</span></div>
+      <div id="wires">
+        <div id="before"></div>
+        <svg aria-hidden="true" id="links" preserveAspectRatio="none"></svg>
+        <div id="after"></div>
+      </div>
+      <div id="legend"></div>
+    </div>
+    <pre hidden id="json" aria-label="Migration manifest" tabindex="0"></pre>
+  </section>
+  <footer><span>Processed locally with MoonBit</span><a href="third-party.html">Licenses</a></footer>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+  <form method="dialog"><h2 id="heading"></h2><button aria-label="Close"><svg><use href="#close"/></svg></button></form>
+  <div id="detail"></div>
+</dialog>
+<div id="notice" aria-live="polite"></div>
+</body></html>
